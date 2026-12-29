@@ -214,3 +214,15 @@
 - assistant_response_summary: "Replaced the internal flowchart with a high-level component diagram in four groups: intake (inbox, email reader, queue), quote pipeline, review and quote (draft store, review screen, specialist, existing quoting system), and learn and watch. Colors separate what is built, proposed and already existing. A first left-to-right version was too small and started in the wrong place, so it was regrouped. Rendered locally to check it, and aligned the README bullets."
 - files_affected: "README.md"
 
+---
+- timestamp: "2026-12-29T16:21:29Z"
+- user_prompt: "I don't remember what tech can we use to read an email, how would you tahta"
+- assistant_response_summary: "Suggested Microsoft Graph if Ridgeline uses Microsoft 365, the Gmail API with Pub/Sub for Google Workspace, IMAP for other servers, or Amazon SES for a new address, to be confirmed with the client. Mentioned using the message ID to avoid duplicates, read access to the quote inbox only, and a periodic check for missed notifications. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:22:34Z"
+- user_prompt: "I think in the design we must highlight we need a quere that is operation is asyncrhonous"
+- assistant_response_summary: "Made the asynchronous queue its own highlighted component between the email reader and the pipeline workers, with jobs that still fail after three tries going to the specialist. Added a README bullet on why it is asynchronous, and updated the local diagram page."
+- files_affected: "README.md"
+

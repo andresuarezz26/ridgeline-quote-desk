@@ -60,23 +60,29 @@ cp .env.example .env                  # then add your ANTHROPIC_API_KEY
 flowchart TB
     subgraph I[1. Intake]
         direction LR
-        C([Customer]) -->|sends email| M[Quote inbox] --> ER[Email reader: saves the original] --> QU[Queue: one job per RFQ]
+        C([Customer]) -->|sends email| M[Quote inbox] --> ER[Email reader: saves the original]
     end
-    subgraph P[2. Quote pipeline]
+    subgraph A[2. ASYNCHRONOUS QUEUE]
+        direction LR
+        QU[[Job queue: one job per RFQ]] -->|still failing after 3 tries| DLQ[[Failed jobs]]
+    end
+    subgraph P[3. Quote pipeline: workers]
         direction LR
         P1[Read the file] --> P2[Extract with Claude, US only] --> P3[Match parts and score]
     end
-    subgraph R[3. Review and quote]
+    subgraph R[4. Review and quote]
         direction LR
         DB[(Draft store)] --> UI[Review screen] --> S([Quote specialist approves]) --> QS[Existing quoting system: price and stock] --> OUT([Specialist sends the quote])
     end
-    subgraph B[4. Learn and watch]
+    subgraph B[5. Learn and watch]
         direction LR
         L[(Corrections: cross-reference and test set)]
         MO[Monitoring and alerts]
     end
-    I --> P
-    P -->|draft, or the whole RFQ for review if something fails| R
+    I ==>|add a job and move on| A
+    A ==>|a free worker takes the next job| P
+    P -->|draft| R
+    A -->|failed jobs: whole RFQ to a person| R
     R -->|corrections and metrics| B
     B -.->|tested improvements| P
 
@@ -84,15 +90,17 @@ flowchart TB
     classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
     classDef existing fill:#e9ecef,stroke:#495057,color:#000
     class P1,P2,P3 built
-    class ER,QU,DB,UI,L,MO proposed
+    class ER,DB,UI,L,MO proposed
+    classDef queue fill:#ffd8a8,stroke:#d9480f,stroke-width:4px,color:#000
+    class QU,DLQ queue
     class M,QS,C,S,OUT existing
 ```
 
-Green is built in this repository, yellow is proposed for production, and grey already exists at Ridgeline. RFQs already arrive by email. Another channel, such as a portal or an upload, would only replace the email reader. The cross-reference sheet and a first test set exist today; feeding corrections into them is the proposed part.
+Green is built in this repository, yellow and orange are proposed for production, and grey already exists at Ridgeline. RFQs already arrive by email. Another channel, such as a portal or an upload, would only replace the email reader. The cross-reference sheet and a first test set exist today; feeding corrections into them is the proposed part.
 
 **When extraction fails or a new format appears**
 - The RFQ is never lost: it reaches the specialist as "entire RFQ, needs review" with the reason and the original file.
-- The email reader saves the original before anything else runs, and the queue keeps the job if the pipeline is down.
+- The queue makes intake asynchronous: the email reader saves the original, adds a job and moves on. A busy Monday or an outage only delays drafts, and more workers clear the backlog. A job that still fails after three tries goes to the specialist.
 - API errors are retried first. An answer that is cut off or breaks the schema is rejected.
 - A new layout uses the same prompt. A new file type needs one new reader.
 
