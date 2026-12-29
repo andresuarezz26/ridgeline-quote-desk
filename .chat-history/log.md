@@ -178,3 +178,33 @@
 - assistant_response_summary: "Go-ahead for Part 4. Wrote README.md with the required headings: how to run, approach, metrics and threshold reasoning, a Mermaid production diagram, and bullets for failures, monitoring and alerts, cost and latency, corrections, and two more weeks. Cost uses measured averages (2,174 input and 790 output tokens on five RFQs) and the published Sonnet 5.6 price with the 1.1x US multiplier: about $0.014 per RFQ. The inbox and review screen are marked as assumptions. Rendered the diagram locally to check it."
 - files_affected: "README.md"
 
+---
+- timestamp: "2026-12-29T16:14:27Z"
+- user_prompt: "can you show me the evaluation?"
+- assistant_response_summary: "Showed the five results, the review counts at thresholds 0.6, 0.8 and 0.95, and the commands to run evaluate.py and print results.json. Explained that matching is counted over 17 lines because two have no expected part: the grease from the last order (RFQ 01) and the chlorine test kit (RFQ 03). (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:15:05Z"
+- user_prompt: "how can we do our golden set? do we have more data than the one we used to tesst?"
+- assistant_response_summary: "Answered that the only labeled data is the 19 lines in the three answer keys. Described building a golden set: pair past RFQs with the quotes sent, mix formats and hard cases, have two specialists label and settle differences, lock a test split, and add reviewer corrections, starting at 200 to 300 lines. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:17:09Z"
+- user_prompt: "How are your plans for putting this into prod?"
+- assistant_response_summary: "Proposed a staged launch: connect the inbox and the quoting system in a US region, run silently beside the specialists, pilot with two or three of them, then launch to all. Moving on depends on zero silent errors in the checked sample and real time saved, and changes must pass the evaluation before release. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:18:04Z"
+- user_prompt: "So let's work on this one: Show a diagram and explain each point below. A few short bullets per point are enough; no essay needed. Spend about half of this time explaining. Tip: you can ask a second AI session to draft the diagram while you work on Part 3.\n\n* What happens when extraction fails, or a new RFQ format appears.\n* What you would monitor after launch and what would trigger an alert.\n* Rough cost and latency per RFQ.\n* How reviewer corrections improve the system over time.\n* What you would do with two more weeks."
+- assistant_response_summary: "Pointed to the production diagram and the README section that already cover Part 4, and gave the five points to say out loud. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:19:08Z"
+- user_prompt: "inbox is the only way to receive the rfqs?"
+- assistant_response_summary: "Answered that the brief says RFQs arrive by email, so the channel is a fact and only the automatic inbox connection is our proposal, not built. Other channels, such as a portal or an upload, would only change the entry point. Corrected the README wording to say so. (Asked and answered in the project chat.)"
+- files_affected: "README.md"
+

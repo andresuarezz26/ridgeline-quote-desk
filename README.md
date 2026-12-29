@@ -78,7 +78,7 @@ flowchart TD
     T -->|must pass before release| C
 ```
 
-The inbox connection and the review screen are assumptions for production. They are not built here.
+RFQs already arrive by email. The automatic connection to that inbox and the review screen are proposals for production and are not built here. Another channel, such as a portal or a file upload, would only change the entry point.
 
 **When extraction fails or a new format appears**
 - The RFQ is never lost: it reaches the specialist as "entire RFQ, needs review" with the reason and the original file.
