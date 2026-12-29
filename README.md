@@ -57,31 +57,42 @@ cp .env.example .env                  # then add your ANTHROPIC_API_KEY
 ## Production
 
 ```mermaid
-flowchart TD
-    A[RFQ inbox] --> B[Reader per format]
-    B -->|text| C[Claude extraction, US only]
-    B -->|unreadable or new file type| R
-    C -->|strict schema| D[Checks against the source text]
-    C -->|error or cut off after retries| R
-    D --> E[Matching in code]
-    P[(Products and cross-reference)] --> E
-    E --> F{Confidence 0.8 or more and no blocking flag?}
-    F -->|yes| G[Draft line, looks ready]
-    F -->|no| H[Draft line, needs review]
-    G --> R[Specialist review screen]
-    H --> R
-    R -->|approved by a person| Q[Existing quoting system: price and stock]
-    Q --> S[Specialist sends the quote]
-    R -->|corrections| K[(Correction log)]
-    K --> P
-    K --> T[Evaluation set]
-    T -->|must pass before release| C
+flowchart TB
+    subgraph I[1. Intake]
+        direction LR
+        C([Customer]) -->|sends email| M[Quote inbox] --> ER[Email reader: saves the original] --> QU[Queue: one job per RFQ]
+    end
+    subgraph P[2. Quote pipeline]
+        direction LR
+        P1[Read the file] --> P2[Extract with Claude, US only] --> P3[Match parts and score]
+    end
+    subgraph R[3. Review and quote]
+        direction LR
+        DB[(Draft store)] --> UI[Review screen] --> S([Quote specialist approves]) --> QS[Existing quoting system: price and stock] --> OUT([Specialist sends the quote])
+    end
+    subgraph B[4. Learn and watch]
+        direction LR
+        L[(Corrections: cross-reference and test set)]
+        MO[Monitoring and alerts]
+    end
+    I --> P
+    P -->|draft, or the whole RFQ for review if something fails| R
+    R -->|corrections and metrics| B
+    B -.->|tested improvements| P
+
+    classDef built fill:#d3f9d8,stroke:#2b8a3e,color:#000
+    classDef proposed fill:#fff3bf,stroke:#e67700,color:#000
+    classDef existing fill:#e9ecef,stroke:#495057,color:#000
+    class P1,P2,P3 built
+    class ER,QU,DB,UI,L,MO proposed
+    class M,QS,C,S,OUT existing
 ```
 
-RFQs already arrive by email. The automatic connection to that inbox and the review screen are proposals for production and are not built here. Another channel, such as a portal or a file upload, would only change the entry point.
+Green is built in this repository, yellow is proposed for production, and grey already exists at Ridgeline. RFQs already arrive by email. Another channel, such as a portal or an upload, would only replace the email reader. The cross-reference sheet and a first test set exist today; feeding corrections into them is the proposed part.
 
 **When extraction fails or a new format appears**
 - The RFQ is never lost: it reaches the specialist as "entire RFQ, needs review" with the reason and the original file.
+- The email reader saves the original before anything else runs, and the queue keeps the job if the pipeline is down.
 - API errors are retried first. An answer that is cut off or breaks the schema is rejected.
 - A new layout uses the same prompt. A new file type needs one new reader.
 

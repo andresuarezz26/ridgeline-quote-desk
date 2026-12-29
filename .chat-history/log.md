@@ -208,3 +208,9 @@
 - assistant_response_summary: "Answered that the brief says RFQs arrive by email, so the channel is a fact and only the automatic inbox connection is our proposal, not built. Other channels, such as a portal or an upload, would only change the entry point. Corrected the README wording to say so. (Asked and answered in the project chat.)"
 - files_affected: "README.md"
 
+---
+- timestamp: "2026-12-29T16:20:04Z"
+- user_prompt: "I don't like the design, I would prefer a high level design that shows the interaction with the system. for example we need a component to read emails and send the information over our pipeline."
+- assistant_response_summary: "Replaced the internal flowchart with a high-level component diagram in four groups: intake (inbox, email reader, queue), quote pipeline, review and quote (draft store, review screen, specialist, existing quoting system), and learn and watch. Colors separate what is built, proposed and already existing. A first left-to-right version was too small and started in the wrong place, so it was regrouped. Rendered locally to check it, and aligned the README bullets."
+- files_affected: "README.md"
+
