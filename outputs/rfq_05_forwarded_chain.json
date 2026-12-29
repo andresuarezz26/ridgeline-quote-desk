@@ -5,7 +5,7 @@
   "lines": [
     {
       "line": 1,
-      "as_written": "3 HP TEFC motor, 1800 rpm, 3 phase - qty 2",
+      "as_written": "3 HP TEFC motor, 1800 rpm, 3 phase",
       "quantity": 2,
       "unit": "EA",
       "ridgeline_part_number": "RL110322",
@@ -19,7 +19,7 @@
     },
     {
       "line": 2,
-      "as_written": "2\" flange gaskets 150# - qty 20",
+      "as_written": "2\" flange gaskets 150#",
       "quantity": 40,
       "unit": "EA",
       "ridgeline_part_number": "RL118373",
@@ -33,7 +33,7 @@
     },
     {
       "line": 3,
-      "as_written": "food grade grease cartridges - 3 cases",
+      "as_written": "food grade grease cartridges",
       "quantity": 3,
       "unit": "CS",
       "ridgeline_part_number": "RL184696",

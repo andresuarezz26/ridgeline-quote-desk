@@ -10,7 +10,7 @@
       "description": "bolts 3/8 x 1 1/2 gr5",
       "reference": "none",
       "changed_in_thread": false,
-      "note": "No unit stated for 300; customer says \"we usually get boxes\", confirm pieces or boxes"
+      "note": "Customer says \"we usually get boxes\"; unit for 300 not stated, so confirm pieces and packaging"
     },
     {
       "as_written": "nitrile gloves L - a few boxes",
@@ -20,7 +20,7 @@
       "description": "nitrile gloves L",
       "reference": "none",
       "changed_in_thread": false,
-      "note": "Quantity unclear: \"a few boxes\""
+      "note": "Quantity given only as \"a few boxes\""
     },
     {
       "as_written": "NF-778812 x 4 (whatever you have thats equivalent)",
@@ -30,7 +30,7 @@
       "description": null,
       "reference": "none",
       "changed_in_thread": false,
-      "note": "Customer accepts an equivalent"
+      "note": "Customer will take an equivalent: \"whatever you have thats equivalent\""
     },
     {
       "as_written": "6205 bearings sealed qty 24",
@@ -60,7 +60,7 @@
       "description": "o-rings 214 buna",
       "reference": "none",
       "changed_in_thread": false,
-      "note": "No quantity stated"
+      "note": "No quantity given"
     }
   ],
   "non_item_rows": []

@@ -226,3 +226,51 @@
 - assistant_response_summary: "Made the asynchronous queue its own highlighted component between the email reader and the pipeline workers, with jobs that still fail after three tries going to the specialist. Added a README bullet on why it is asynchronous, and updated the local diagram page."
 - files_affected: "README.md"
 
+---
+- timestamp: "2026-12-29T16:24:59Z"
+- user_prompt: "Ok so I finished the part 4 of explanaiton, now we have to show how it works:\n ### Part 5: Show it working (last 5 minutes of your recording)\n\nRun your finished pipeline on all six sample RFQs and show the files it writes to `outputs/`. Explain the result as you would to the client."
+- assistant_response_summary: "Gave the commands for the final demo and what to say to the client. Gerardo runs the pipeline on camera; the final commit and push wait for their word. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:26:41Z"
+- user_prompt: "why we have a confidense of 0 here? [pasted: line 5 of outputs/rfq_01_email.json, \"Same grease cartridges as last order, 2 cases\", with confidence 0.0 and the flags unresolved_reference and needs_human_review]"
+- assistant_response_summary: "Explained that confidence is about the part match. No part was suggested, because 'same grease as last order' can't be resolved without order history, while the quantity and unit were still read correctly. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:28:10Z"
+- user_prompt: "what file should I loook to validate the reference exists: [pasted: line 1 of outputs/rfq_01_email.json, \"20 ea 6204-2RS bearings\", matched to RL171482 by description with confidence 0.92]"
+- assistant_response_summary: "Pointed to data/products.csv, where RL171482 is the 6204-2RS bearing and RL177397 is the similar 6204-ZZ. Explained which file to check for each match method. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:29:15Z"
+- user_prompt: "the description doesn't match"
+- assistant_response_summary: "Read as RFQ 01 line 1 against RL171482. Explained that the texts aren't identical, but the code 6204-2RS and the word bearing agree, that extra catalog words don't lower the score, and that 0.92 is the maximum for a description match. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:29:45Z"
+- user_prompt: "I see for this one we don't the desription: [pasted: line 1 of outputs/rfq_01_email.json, matched to RL171482]"
+- assistant_response_summary: "Explained that the challenge's output format has no field for the catalog description. Gave a one-off terminal command that prints each RFQ 01 line next to its description from products.csv, and said the proposed review screen would show it. Recommended leaving the output files as they are. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:31:46Z"
+- user_prompt: "how can I run the evaluation again to show it to the client"
+- assistant_response_summary: "Gave the evaluate.py command and a plain-language explanation of the five results for the client. (Asked and answered in the project chat.)"
+- files_affected: "evaluation/results.json (rewritten when the user runs the script)"
+
+---
+- timestamp: "2026-12-29T16:32:30Z"
+- user_prompt: "explain me again what does this means:  5. Review rate          26.3%  (5/19 lines sent to a person)"
+- assistant_response_summary: "Explained that 5 of the 19 labeled lines were marked for a person and that it isn't an error rate. Listed the five with their reasons: RFQ 01 line 5, RFQ 02 line 3, and RFQ 03 lines 3, 5 and 8. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:33:09Z"
+- user_prompt: "Check if we have this ready: Deliverables\nYour repository must include these paths. Your code can use any layout.\n\nREADME.md\n.env.example\n.chat-history/\noutputs/\nevaluation/results.json"
+- assistant_response_summary: "Checked every deliverable on disk and in git, committed the latest outputs, results and log locally, and ran check_submission.py. Nothing pushed yet."
+- files_affected: "none"
+

@@ -15,7 +15,7 @@
       "flags": [
         "unit_unclear"
       ],
-      "note": "No unit stated for 300; customer says \"we usually get boxes\", confirm pieces or boxes; no unit given; sold per BX: Hex cap screw 3/8-16 x 1-1/2 in, grade 5, zinc plated, box of 100"
+      "note": "Customer says \"we usually get boxes\"; unit for 300 not stated, so confirm pieces and packaging; no unit given; sold per BX: Hex cap screw 3/8-16 x 1-1/2 in, grade 5, zinc plated, box of 100"
     },
     {
       "line": 2,
@@ -30,7 +30,7 @@
         "ambiguous_match",
         "missing_quantity"
       ],
-      "note": "Quantity unclear: \"a few boxes\"; also fits RL131850"
+      "note": "Quantity given only as \"a few boxes\"; also fits RL131850"
     },
     {
       "line": 3,
@@ -44,7 +44,7 @@
       "flags": [
         "not_in_cross_reference"
       ],
-      "note": "Customer accepts an equivalent"
+      "note": "Customer will take an equivalent: \"whatever you have thats equivalent\""
     },
     {
       "line": 4,
@@ -85,7 +85,7 @@
         "unit_unclear",
         "missing_quantity"
       ],
-      "note": "No quantity stated; no unit given; sold per PK: O-ring AS568-214, Buna-N 70A, pack of 25"
+      "note": "No quantity given; no unit given; sold per PK: O-ring AS568-214, Buna-N 70A, pack of 25"
     }
   ],
   "non_item_rows": []

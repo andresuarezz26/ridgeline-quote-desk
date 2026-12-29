@@ -3,7 +3,7 @@
   "sender_email": "npatel@lakeshorefoods.example",
   "lines": [
     {
-      "as_written": "3 HP TEFC motor, 1800 rpm, 3 phase - qty 2",
+      "as_written": "3 HP TEFC motor, 1800 rpm, 3 phase",
       "quantity": 2.0,
       "unit": null,
       "part_number": null,
@@ -13,7 +13,7 @@
       "note": "horsepower changed from 3 HP to 5 HP"
     },
     {
-      "as_written": "2\" flange gaskets 150# - qty 20",
+      "as_written": "2\" flange gaskets 150#",
       "quantity": 40.0,
       "unit": null,
       "part_number": null,
@@ -23,7 +23,7 @@
       "note": "quantity changed from 20 to 40"
     },
     {
-      "as_written": "food grade grease cartridges - 3 cases",
+      "as_written": "food grade grease cartridges",
       "quantity": 3.0,
       "unit": "cases",
       "part_number": null,
