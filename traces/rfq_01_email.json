@@ -1,0 +1,57 @@
+{
+  "customer_name": "Mesa Fabrication",
+  "sender_email": "lortega@mesafab.example",
+  "lines": [
+    {
+      "as_written": "20 ea 6204-2RS bearings",
+      "quantity": 20.0,
+      "unit": "ea",
+      "part_number": null,
+      "description": "6204-2RS bearings",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "10 A42 v-belts",
+      "quantity": 10.0,
+      "unit": null,
+      "part_number": null,
+      "description": "A42 v-belts",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "RL159429 x 3",
+      "quantity": 3.0,
+      "unit": null,
+      "part_number": "RL159429",
+      "description": null,
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "1/2-13 x 2\" grade 8 hex bolts, 2 boxes",
+      "quantity": 2.0,
+      "unit": "boxes",
+      "part_number": null,
+      "description": "1/2-13 x 2\" grade 8 hex bolts",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "Same grease cartridges as last order, 2 cases",
+      "quantity": 2.0,
+      "unit": "cases",
+      "part_number": null,
+      "description": "Grease cartridges, same as last order",
+      "reference": "unresolved",
+      "changed_in_thread": false,
+      "note": "Depends on the last order, which is not included in this RFQ"
+    }
+  ],
+  "non_item_rows": []
+}

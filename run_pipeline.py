@@ -25,6 +25,9 @@ def main():
     for path, (draft, stats) in zip(paths, results):
         out = ROOT / "outputs" / f"{path.stem}.json"
         out.write_text(json.dumps(draft, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        if stats["extracted"]:  # what the model returned, before matching: for audits and evaluation
+            (ROOT / "traces").mkdir(exist_ok=True)
+            (ROOT / "traces" / out.name).write_text(json.dumps(stats["extracted"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         review = sum(l["needs_review"] for l in draft["lines"])
         print(f"\n{path.name}  customer={draft['customer_id']}  {len(draft['lines'])} lines, {review} to review  "
               f"[{stats['seconds']}s, {stats['input_tokens']}+{stats['output_tokens']} tokens, geo={stats['inference_geo']}]")

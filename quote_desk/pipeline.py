@@ -40,7 +40,7 @@ def build_line(n, line, text, matcher):
 
 def process(path, matcher):
     """Return (draft, stats). Any failure becomes a draft marked for review, never a lost RFQ."""
-    start, usage = time.time(), None
+    start, usage, rfq = time.time(), None, None
     try:
         text = read_rfq(path)
         rfq, usage = extract(text)
@@ -63,5 +63,6 @@ def process(path, matcher):
     stats = {"seconds": round(time.time() - start, 1),
              "input_tokens": usage.input_tokens if usage else 0,
              "output_tokens": usage.output_tokens if usage else 0,
-             "inference_geo": getattr(usage, "inference_geo", None) if usage else None}
+             "inference_geo": getattr(usage, "inference_geo", None) if usage else None,
+             "extracted": rfq.model_dump() if rfq else None}
     return draft, stats

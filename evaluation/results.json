@@ -1,0 +1,77 @@
+{
+  "threshold": 0.8,
+  "extraction_accuracy": 1.0,
+  "match_precision": 1.0,
+  "match_recall": 1.0,
+  "additional_metrics": {
+    "labeled_lines": 19,
+    "missed_lines": 0,
+    "invented_lines": 0,
+    "quantity_accuracy": 1.0,
+    "unit_accuracy": 1.0,
+    "customer_accuracy": 1.0,
+    "silent_errors": 0,
+    "review_rate": 0.263,
+    "threshold_sweep": [
+      {
+        "threshold": 0.5,
+        "not_reviewed": 16,
+        "silent_errors": 0,
+        "review_rate": 0.158
+      },
+      {
+        "threshold": 0.6,
+        "not_reviewed": 16,
+        "silent_errors": 0,
+        "review_rate": 0.158
+      },
+      {
+        "threshold": 0.7,
+        "not_reviewed": 16,
+        "silent_errors": 0,
+        "review_rate": 0.158
+      },
+      {
+        "threshold": 0.75,
+        "not_reviewed": 15,
+        "silent_errors": 0,
+        "review_rate": 0.211
+      },
+      {
+        "threshold": 0.8,
+        "not_reviewed": 14,
+        "silent_errors": 0,
+        "review_rate": 0.263
+      },
+      {
+        "threshold": 0.85,
+        "not_reviewed": 14,
+        "silent_errors": 0,
+        "review_rate": 0.263
+      },
+      {
+        "threshold": 0.9,
+        "not_reviewed": 13,
+        "silent_errors": 0,
+        "review_rate": 0.316
+      },
+      {
+        "threshold": 0.95,
+        "not_reviewed": 5,
+        "silent_errors": 0,
+        "review_rate": 0.737
+      }
+    ],
+    "stress_no_cross_reference": {
+      "lines": 15,
+      "right": 15,
+      "wrong_at_threshold": 0
+    },
+    "stress_right_product_removed": {
+      "lines": 15,
+      "wrong_matches": 1,
+      "highest_wrong_confidence": 0.5,
+      "wrong_at_threshold": 0
+    }
+  }
+}

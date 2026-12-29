@@ -64,7 +64,7 @@
         "unresolved_reference",
         "needs_human_review"
       ],
-      "note": "Depends on the customer's last order, which is not in this RFQ"
+      "note": "Depends on the last order, which is not included in this RFQ"
     }
   ],
   "non_item_rows": []

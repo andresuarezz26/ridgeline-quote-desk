@@ -118,3 +118,57 @@
 - assistant_response_summary: "Built the pipeline: read_rfq() per format, extract() with claude-sonnet-5-6 and a strict Pydantic schema, US-only inference (inference_geo='us', confirmed in the docs and in the API response), check_against_source() to reject invented values, Matcher.match() in code (Ridgeline number, cross-reference, description with exact specs), confidence per line and review flags. Ran all six RFQs: 29 lines, 13 to review, rfq_04 stubbed. Read only the field names, units and flag vocabulary of answer_key/ to follow the output format; the pipeline never reads it. Bug found and fixed: cross-reference hits ignored conflicting words, so size XL matched an L glove and stainless matched brass at 0.95; added conflicts() for material, size and shape. Threshold 0.8 is provisional until the evaluation."
 - files_affected: "quote_desk/__init__.py, quote_desk/readers.py, quote_desk/extract.py, quote_desk/match.py, quote_desk/pipeline.py, run_pipeline.py, outputs/*.json, .chat-history/log.md"
 
+---
+- timestamp: "2026-12-29T16:06:16Z"
+- user_prompt: "help me explaining it [pasted: the full terminal output of `.venv/bin/python run_pipeline.py` for the six RFQs, same matches and flags as the files in outputs/]"
+- assistant_response_summary: "Explained the output columns, the two reasons a line goes to review (confidence below 0.8, or a flag that always needs a person), and what to say about each RFQ. Asked whether to build the evaluation. (Asked and answered in the project chat.)"
+- files_affected: "outputs/*.json (rewritten by the user's run)"
+
+---
+- timestamp: "2026-12-29T16:06:51Z"
+- user_prompt: "for the first one how can I check the extraction is correct"
+- assistant_response_summary: "Gave commands to compare rfq_01_email.txt with its JSON draft and to look up the chosen parts in products.csv, plus a table showing that all five lines agree with the email and the catalog. The answer key was not used. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:07:14Z"
+- user_prompt: "what algoritms did you apply for extract the data?"
+- assistant_response_summary: "Explained that extraction is LLM-based with a strict Pydantic schema, after reading files with pdfplumber, openpyxl or plain text, and that check_against_source() verifies values in code. Matching is separate: exact lookups, then IDF-weighted token overlap in by_description() with conflicts() ruling out products whose sizes, materials or shapes disagree. Pointed to the prompt and schema lines."
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:07:35Z"
+- user_prompt: "are you using landgraph?"
+- assistant_response_summary: "Answered that LangGraph isn't used: the pipeline is plain Python with fixed steps. It could make sense in production for steps that pause for approval. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:07:56Z"
+- user_prompt: "Ok just show me the code"
+- assistant_response_summary: "Gave terminal commands to show run_pipeline.py, the schema, prompt and source check in quote_desk/extract.py, and the description matching in quote_desk/match.py. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:08:53Z"
+- user_prompt: "ok so did we finish with part 2? [pasted: the full text of Part 2 from the challenge: extraction, other RFQs, matching, output]"
+- assistant_response_summary: "Confirmed Part 2 is finished by going through its four requirements, and noted that accuracy is not proven until Part 3. Asked whether to build the evaluation. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:10:11Z"
+- user_prompt: "I see the extraction for the handwritten didin't worked"
+- assistant_response_summary: "Explained that the photo (rfq_04) is the intended stub, marked for review with its reason. Offered two options: keep the stub (recommended) or read the photo with Claude after Parts 3 and 4. No choice made yet. (Asked and answered in the project chat.)"
+- files_affected: "none"
+
+---
+- timestamp: "2026-12-29T16:11:08Z"
+- user_prompt: "Part 3: Evaluate it (about 10 minutes)\n\n* Evaluate against the three answer keys only. A short script that prints the metrics and writes `evaluation/results.json` is enough: extraction accuracy and matching precision/recall (or the metrics you think matter, with your reasoning).\n* Choose the confidence threshold that sends a line to human review, and explain why using your results.\n* Explain how you would grow the labeled evaluation set from Ridgeline's past RFQs and quotes."
+- assistant_response_summary: "Built evaluate.py: align(), five metrics, a threshold sweep and two stress tests on the same labeled lines. First run: extraction 18/20, precision 16/17, recall 16/17, caused by a pairing bug in the evaluator (the key has only the part number for one line), not by the pipeline. After fixing similar(): 19/19, 17/17, 17/17, 0 silent errors, 5/19 to review. No matching or extraction logic was changed. The pipeline now also saves the model's raw extraction to traces/. Kept threshold 0.8: the labeled lines have no errors at any threshold, the only wrong match in the stress tests scored 0.5, and 0.8 costs two more reviews than 0.6."
+- files_affected: "evaluate.py, evaluation/results.json, quote_desk/pipeline.py, run_pipeline.py, traces/*.json, outputs/*.json"
+
+---
+- timestamp: "2026-12-29T16:11:46Z"
+- user_prompt: "what would be the metricts for this case"
+- assistant_response_summary: "Described five metrics: extraction accuracy, match precision, match recall, silent errors (wrong lines not marked for review) and review rate. evaluate.py prints these five. (Asked and answered in the project chat.)"
+- files_affected: "evaluate.py"
+

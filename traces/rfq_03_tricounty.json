@@ -1,0 +1,89 @@
+{
+  "customer_name": "Tri-County Water District",
+  "sender_email": null,
+  "lines": [
+    {
+      "as_written": "NF-220418 3/4 brass ball valve FP",
+      "quantity": 15.0,
+      "unit": "EA",
+      "part_number": "NF-220418",
+      "description": "3/4 brass ball valve FP",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "NF-220420 1\" brass ball valve FP",
+      "quantity": 10.0,
+      "unit": "EA",
+      "part_number": "NF-220420",
+      "description": "1\" brass ball valve FP",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "same as above but 1/2\"",
+      "quantity": 10.0,
+      "unit": "EA",
+      "part_number": null,
+      "description": "1/2\" brass ball valve FP",
+      "reference": "resolved",
+      "changed_in_thread": false,
+      "note": "Resolved from line 2 (1\" brass ball valve FP) with size changed to 1/2\"; customer noted \"same spec as line 2\""
+    },
+    {
+      "as_written": "NF-118203 2\" flange gasket 150#",
+      "quantity": 40.0,
+      "unit": "EA",
+      "part_number": "NF-118203",
+      "description": "2\" flange gasket 150#",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "NF-118204 3\" flange gasket 150#",
+      "quantity": 40.0,
+      "unit": "EA",
+      "part_number": "NF-118204",
+      "description": "3\" flange gasket 150#, 1/16 thk",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "NF-310077 AW46 hyd oil 5 gal",
+      "quantity": 6.0,
+      "unit": "PAIL",
+      "part_number": "NF-310077",
+      "description": "AW46 hyd oil 5 gal",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "NF-505512 20x20x2 pleated filter MERV 8",
+      "quantity": 4.0,
+      "unit": "CS",
+      "part_number": "NF-505512",
+      "description": "20x20x2 pleated filter MERV 8, case of 12",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "NF-999120 Chlorine residual test kit",
+      "quantity": 2.0,
+      "unit": "EA",
+      "part_number": "NF-999120",
+      "description": "Chlorine residual test kit",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": "Customer noted \"if available\""
+    }
+  ],
+  "non_item_rows": [
+    "Deliver to Plant 2, 4100 County Rd 9. Dock closes 2pm."
+  ]
+}

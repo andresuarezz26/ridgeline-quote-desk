@@ -1,0 +1,67 @@
+{
+  "customer_name": "Clearwater Bottling Co.",
+  "sender_email": "kellis@clearwaterbottling.example",
+  "lines": [
+    {
+      "as_written": "APX-BB-6206ZZ Ball bearing 6206 ZZ shielded",
+      "quantity": 12.0,
+      "unit": "EA",
+      "part_number": "APX-BB-6206ZZ",
+      "description": "Ball bearing 6206 ZZ shielded",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "APX-VB-B55 V-belt B55",
+      "quantity": 4.0,
+      "unit": "EA",
+      "part_number": "APX-VB-B55",
+      "description": "V-belt B55",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "APX-HF-JIC08-90 JIC -08 x 1/2 NPT 90 elbow",
+      "quantity": 25.0,
+      "unit": "EA",
+      "part_number": "APX-HF-JIC08-90",
+      "description": "JIC -08 x 1/2 NPT 90 elbow",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "APX-FL-HE10 Hyd. return element 10 micron cellulose",
+      "quantity": 6.0,
+      "unit": "EA",
+      "part_number": "APX-FL-HE10",
+      "description": "Hyd. return element 10 micron cellulose",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "APX-GL-A4-L Cut resistant glove A4, Large",
+      "quantity": 12.0,
+      "unit": "PR",
+      "part_number": "APX-GL-A4-L",
+      "description": "Cut resistant glove A4, Large",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "APX-BV-SS100 1\" ball valve, 316 SS, full port",
+      "quantity": 3.0,
+      "unit": "EA",
+      "part_number": "APX-BV-SS100",
+      "description": "1\" ball valve, 316 SS, full port",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    }
+  ],
+  "non_item_rows": []
+}

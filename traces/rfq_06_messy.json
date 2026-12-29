@@ -1,0 +1,67 @@
+{
+  "customer_name": null,
+  "sender_email": "dispatch@granitepeakmining.example",
+  "lines": [
+    {
+      "as_written": "bolts 3/8 x 1 1/2 gr5 - 300 (we usually get boxes)",
+      "quantity": 300.0,
+      "unit": null,
+      "part_number": null,
+      "description": "bolts 3/8 x 1 1/2 gr5",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": "No unit stated for 300; customer says \"we usually get boxes\", confirm pieces or boxes"
+    },
+    {
+      "as_written": "nitrile gloves L - a few boxes",
+      "quantity": null,
+      "unit": "boxes",
+      "part_number": null,
+      "description": "nitrile gloves L",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": "Quantity unclear: \"a few boxes\""
+    },
+    {
+      "as_written": "NF-778812 x 4 (whatever you have thats equivalent)",
+      "quantity": 4.0,
+      "unit": null,
+      "part_number": "NF-778812",
+      "description": null,
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": "Customer accepts an equivalent"
+    },
+    {
+      "as_written": "6205 bearings sealed qty 24",
+      "quantity": 24.0,
+      "unit": null,
+      "part_number": null,
+      "description": "6205 bearings sealed",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "forklift tires 18x7-8 x4",
+      "quantity": 4.0,
+      "unit": null,
+      "part_number": null,
+      "description": "forklift tires 18x7-8",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": null
+    },
+    {
+      "as_written": "o-rings 214 buna",
+      "quantity": null,
+      "unit": null,
+      "part_number": null,
+      "description": "o-rings 214 buna",
+      "reference": "none",
+      "changed_in_thread": false,
+      "note": "No quantity stated"
+    }
+  ],
+  "non_item_rows": []
+}

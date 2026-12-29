@@ -41,7 +41,7 @@
       "flags": [
         "resolved_reference"
       ],
-      "note": "Resolved from the line above (1\" brass ball valve FP), size changed to 1/2\"; customer note: same spec as line 2"
+      "note": "Resolved from line 2 (1\" brass ball valve FP) with size changed to 1/2\"; customer noted \"same spec as line 2\""
     },
     {
       "line": 4,
@@ -70,7 +70,7 @@
         "cross_reference_warning",
         "cross_reference_stale"
       ],
-      "note": "Thickness 1/16 is noted on this row only; none stated for the 2\" gasket; cross-reference note: check thickness"
+      "note": "cross-reference note: check thickness"
     },
     {
       "line": 6,
@@ -111,7 +111,7 @@
         "not_in_cross_reference",
         "not_carried"
       ],
-      "note": "Customer note: if available"
+      "note": "Customer noted \"if available\""
     }
   ],
   "non_item_rows": [
