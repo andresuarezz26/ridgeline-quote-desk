@@ -172,3 +172,9 @@
 - assistant_response_summary: "Described five metrics: extraction accuracy, match precision, match recall, silent errors (wrong lines not marked for review) and review rate. evaluate.py prints these five. (Asked and answered in the project chat.)"
 - files_affected: "evaluate.py"
 
+---
+- timestamp: "2026-12-29T16:12:57Z"
+- user_prompt: "yes"
+- assistant_response_summary: "Go-ahead for Part 4. Wrote README.md with the required headings: how to run, approach, metrics and threshold reasoning, a Mermaid production diagram, and bullets for failures, monitoring and alerts, cost and latency, corrections, and two more weeks. Cost uses measured averages (2,174 input and 790 output tokens on five RFQs) and the published Sonnet 5.6 price with the 1.1x US multiplier: about $0.014 per RFQ. The inbox and review screen are marked as assumptions. Rendered the diagram locally to check it."
+- files_affected: "README.md"
+
